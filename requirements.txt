@@ -1,0 +1,3 @@
+# Only for regenerating model.json and sample.csv using train.py.
+numpy==2.5.1
+scikit-learn==1.9.1

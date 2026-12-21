@@ -1,0 +1,49 @@
+order_id,part,site,units,stock,lead_days,due_days,supplier_late_pct
+SO-7021,Coupling,Chennai,14,17,3,1,39
+SO-7022,Pressure gauge,Pune,12,16,8,7,9
+SO-7023,Coolant hose,Kochi,35,18,13,21,30
+SO-7024,Intake filter,Vadodara,29,6,5,3,34
+SO-7025,Seal kit,Chennai,45,53,3,1,39
+SO-7026,Fan module,Pune,5,5,10,14,16
+SO-7027,Rotor bearing,Kochi,50,21,11,9,12
+SO-7028,Oil pump,Vadodara,44,61,14,16,26
+SO-7029,Pressure gauge,Chennai,10,9,3,6,8
+SO-7030,Drive belt,Pune,19,4,5,1,11
+SO-7031,Intake filter,Kochi,38,36,6,9,23
+SO-7032,Pressure gauge,Vadodara,7,6,12,9,27
+SO-7033,Rotor bearing,Chennai,31,11,7,14,21
+SO-7034,Coupling,Pune,38,10,14,20,20
+SO-7035,Coupling,Kochi,15,0,8,13,27
+SO-7036,Coolant hose,Vadodara,18,1,5,12,12
+SO-7037,Oil pump,Chennai,5,4,6,9,12
+SO-7038,Pressure gauge,Pune,11,1,10,6,8
+SO-7039,Pressure gauge,Kochi,42,19,3,7,29
+SO-7040,Rotor bearing,Vadodara,33,40,11,8,6
+SO-7041,Coupling,Chennai,18,24,10,8,15
+SO-7042,Fan module,Pune,39,40,13,17,20
+SO-7043,Coolant hose,Kochi,33,26,11,10,15
+SO-7044,Drive belt,Vadodara,34,18,3,9,37
+SO-7045,Drive belt,Chennai,51,7,9,16,19
+SO-7046,Drive belt,Pune,34,11,9,6,39
+SO-7047,Pressure gauge,Kochi,29,18,10,9,17
+SO-7048,Oil pump,Vadodara,18,5,5,6,38
+SO-7049,Pressure gauge,Chennai,8,0,14,20,20
+SO-7050,Oil pump,Pune,12,1,4,8,22
+SO-7051,Coolant hose,Kochi,21,28,14,21,33
+SO-7052,Oil pump,Vadodara,38,24,8,8,21
+SO-7053,Intake filter,Chennai,38,23,4,1,36
+SO-7054,Valve seat,Pune,9,12,13,16,13
+SO-7055,Drive belt,Kochi,33,5,7,9,12
+SO-7056,Valve seat,Vadodara,43,16,8,15,30
+SO-7057,Intake filter,Chennai,21,28,14,14,37
+SO-7058,Drive belt,Pune,27,3,14,13,37
+SO-7059,Intake filter,Kochi,27,31,12,10,4
+SO-7060,Oil pump,Vadodara,43,7,13,20,13
+SO-7061,Drive belt,Chennai,40,21,4,3,21
+SO-7062,Pressure gauge,Pune,19,8,11,7,5
+SO-7063,Coupling,Kochi,14,5,6,6,20
+SO-7064,Rotor bearing,Vadodara,18,7,9,10,36
+SO-7065,Fan module,Chennai,33,36,6,4,24
+SO-7066,Drive belt,Pune,21,1,5,5,28
+SO-7067,Drive belt,Kochi,12,8,5,1,21
+SO-7068,Pressure gauge,Vadodara,16,12,5,5,26

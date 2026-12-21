@@ -1,0 +1,28 @@
+{
+  "seed": 913,
+  "synthetic": true,
+  "sklearn": "1.9.1",
+  "features": [
+    "days_short",
+    "shortfall_fraction",
+    "supplier_late_fraction"
+  ],
+  "weights": [
+    0.3800120468342342,
+    1.6436555310695982,
+    3.936682112956699
+  ],
+  "bias": -1.931515663500818,
+  "train_rows": 4000,
+  "test_rows": 1000,
+  "roc_auc": 0.9266758786848073,
+  "average_precision": 0.7866530966783839,
+  "prevalence": 0.216,
+  "brier": 0.08718757839809997,
+  "test_vector": [
+    1.0,
+    0.625,
+    0.35
+  ],
+  "test_probability": 0.7013259326566115
+}

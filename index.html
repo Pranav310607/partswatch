@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PartsWatch | Order review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="ui.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34">
+        <path d="M18 1 33 9.4V26.5L18 35 3 26.5V9.4Z" fill="#2158dd"/>
+        <path d="M3 9.4 18 18v17L3 26.5Z" fill="#103ba5"/>
+        <path d="M3 9.4 18 1l15 8.4L18 18Z" fill="#628fff"/>
+        <path d="M10 13.5 25 5m.5 8.1v8.5L18 26" fill="none" stroke="#fff" stroke-width="2.6"/>
+      </svg>PartsWatch
+    </div>
+    <span class="navLabel">Service parts</span>
+    <div class="tools">
+      <span id="source">Synthetic sample</span>
+      <button id="about" aria-label="Scoring guide" class="quiet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17h.01"/></svg>Scoring guide</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Delivery overview</h1><p id="summaryLine"></p></div>
+    <div class="actions">
+      <button id="reset" hidden>Load sample</button>
+      <a href="/sample.csv" download><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/></svg>CSV template</a>
+      <button class="primary" id="upload"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></svg>Import CSV</button>
+      <input hidden type="file" accept=".csv,text/csv" id="file">
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+  <details id="rejected" hidden><summary></summary><ol></ol></details>
+  <section class="overview" aria-label="Delivery overview">
+    <article class="distribution">
+      <h2>Delay risk</h2>
+      <div class="donutGroup">
+        <button class="donut" id="donut" aria-label="Show all risk levels">
+          <span><b id="total">0</b><small>Orders</small></span>
+        </button>
+        <div id="legend"></div>
+      </div>
+    </article>
+    <article class="sites">
+      <div class="chartTitle"><h2>Orders by site</h2><button class="quiet" id="allSites" hidden>All sites</button></div>
+      <div id="siteBars" aria-label="Filter by site"></div>
+    </article>
+    <article class="proposal">
+      <svg class="route" aria-hidden="true" viewBox="0 0 174 130">
+        <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".95" fill="#94baff" opacity=".33"/></pattern></defs>
+        <path d="M0 0H174V130H0Z" fill="url(#dots)"/>
+        <path d="M180 20l-33 21v34l-42 24-41-23-38 22" stroke="#719dff" stroke-width="1.7" stroke-dasharray="4 4" fill="none"/>
+        <g transform="translate(75,11)" stroke="#90b8ff" stroke-width="1.45" stroke-linejoin="round"><path d="M0 20 34 1l34 19-34 20Z" fill="#4574d8"/><path d="M0 20v38l34 19V40Z" fill="#2c56ad"/><path d="M68 20v38L34 77V40Z" fill="#1c418d"/><path d="M14 12 48 32v13l7-4V28L21 8Z" fill="#c2dbff" stroke="none"/><path d="M8 44l14 8m-14-3 8 5"/></g>
+        <circle cx="26" cy="98" r="5" fill="#9ac0ff"/><circle cx="147" cy="75" r="4" fill="#9ac0ff"/>
+      </svg>
+      <h2>Express shipping</h2>
+      <div class="quote"><strong id="planBudget">₹1,000</strong> budget</div>
+      <div id="planHint" aria-live="polite">Calculating options…</div>
+      <button id="plan">Compare plans<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+    </article>
+  </section>
+  <section class="panel" aria-labelledby="queue">
+    <div class="panelHead">
+      <h2 id="queue">Order queue <span id="count"></span></h2>
+      <div class="filters">
+        <button id="clear" hidden class="quiet">Clear filters</button>
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.9"/><path d="m15 15 5.5 5.5"/></svg>
+        <input type="search" placeholder="Search order or part" aria-label="Find order or part" id="query" autocomplete="off"></label>
+        <select aria-label="Site" id="site"><option value="">All sites</option></select>
+        <select aria-label="Risk band" id="band"><option value="">All risk levels</option><option>High</option><option>Watch</option><option>Low</option></select>
+        <button id="export"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/></svg>Export</button>
+      </div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Order ID</th><th>Part</th><th>Site</th><th><button data-key="missing">Shortfall</button></th><th><button data-key="buffer">Time buffer</button></th><th aria-sort="descending"><button data-key="risk">Delay risk</button></th><th>Suggested check</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div id="empty" hidden><b>No matching orders</b><p>Try a different order ID or clear your filters.</p><button id="emptyReset">Show all orders</button></div>
+    <div class="pager"><span id="range" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+  </section>
+  <footer>Model trained on synthetic orders. Select an order to try a different stock level or lead time. Imported data stays on your computer.</footer>
+</main>
+
+<dialog id="method">
+  <form method="dialog"><button class="close" aria-label="Close scoring help">Close</button></form>
+  <h2>How scoring works</h2>
+  <p>A logistic regression estimates the chance of missing a delivery date. It uses the fraction of units missing, the supplier’s historical late rate and the days needed beyond the due date.</p>
+  <p><b>Time buffer</b> is days until delivery is due minus the lead time. In-stock orders need one day to dispatch. A negative buffer means an order is short on time.</p>
+  <p><b>High</b> starts at 70%, <b>Watch</b> at 35%. The suggested check follows simple rules. It never sends orders or modifies inventory.</p>
+  <p>The model learned from 4,000 simulated records. It has not been validated on real supply chains.</p>
+</dialog>
+<dialog id="scenario">
+  <form method="dialog"><button class="close" aria-label="Close scenario">Close</button></form>
+  <div id="detail"></div><h2 id="part"></h2><p id="context"></p>
+  <form id="change">
+    <label>Stock available (units)<input id="stock" type="number" min="0" max="1000000" required></label>
+    <label>Lead time (days)<input id="lead" type="number" min="1" max="365" required></label>
+    <button class="primary">Recalculate risk</button>
+  </form>
+  <div id="estimate" role="status"></div><small>What-if only. The original queue stays unchanged.</small>
+</dialog>
+<dialog id="planner">
+  <form method="dialog"><button class="close" aria-label="Close planner">Close</button></form>
+  <div id="detailPlan">What-if analysis</div><h2>Express shipping</h2>
+  <p>Compare two ways to spend the same budget. Select either plan to inspect the shipments.</p>
+  <form id="budgetForm">
+    <label>Budget in INR<input id="budget" type="number" min="0" max="10000" step="1" value="1000" required></label>
+    <button class="primary">Calculate plan</button>
+  </form>
+  <div id="result" role="status"></div><div id="compare" hidden>
+    <button id="best" aria-pressed="true"></button>
+    <button id="greedy" aria-pressed="false"></button>
+  </div>
+  <ul id="choices"></ul>
+  <button id="savePlan">Export plan</button>
+  <details id="alternatives" hidden><summary>Try a smaller budget</summary><div id="lower"></div></details>
+  <p><small>Assumes up to three days saved per shipment, at INR 100 plus INR 50 per 10 missing units, rounded up. Estimates use simulated data. No shipments are booked.</small></p>
+</dialog>
+</body>
+</html>
